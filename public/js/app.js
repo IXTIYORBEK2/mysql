@@ -14,8 +14,13 @@ let currentXauBid = null;
 let currentXauAsk = null;
 let selectedInstrument = "XAUUSD";
 let selectedTradeSide = null;
-const API_URL = "/api/notes";
+const API_BASE_URL = "https://compressed-globe-roads-calibration.trycloudflare.com";
+const API_URL = `${API_BASE_URL}/api/notes`;
 const TOKEN_KEY = "ixcapital_token";
+
+function apiUrl(path) {
+    return `${API_BASE_URL}${path.startsWith("/") ? path : `/${path}`}`;
+}
 
 const pages = document.querySelectorAll(".page");
 const navLinks = document.querySelectorAll(".nav-link");
@@ -165,7 +170,7 @@ document.getElementById("loginForm").addEventListener("submit", async event => {
     setStatus("Tizimga kirilmoqda...");
 
     try {
-        const response = await fetch("/api/auth/login", {
+    const response = await fetch(apiUrl("/api/auth/login"), {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -241,7 +246,7 @@ async function authorizedFetch(url, options = {}) {
         throw new Error("Avval tizimga kiring.");
     }
 
-    const response = await fetch(url, {
+   const response = await fetch(apiUrl(url), {
         ...options,
         headers: {
             ...(options.headers || {}),
@@ -817,11 +822,10 @@ if (getToken()) {
 
     async function loadRealCandles(timeframe) {
         try {
-           const response = await fetch(
-    `/market/candles/${timeframe}?instrument=${encodeURIComponent(selectedInstrument)}`,
+      const response = await fetch(
+    apiUrl(`/market/candles/${timeframe}?instrument=${encodeURIComponent(selectedInstrument)}`),
     { cache: "no-store" }
 );
-
             if (!response.ok) {
                 throw new Error("Server javobi: " + response.status);
             }

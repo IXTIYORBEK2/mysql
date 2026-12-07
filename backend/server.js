@@ -1,9 +1,11 @@
 ﻿
+
 require("dotenv").config();
 
 const express = require("express");
 const helmet = require("helmet");
 const rateLimit = require("express-rate-limit");
+const cors = require("cors");
 const path = require("path");
 const crypto = require("crypto");
 const pool = require("./config/database");
@@ -19,17 +21,41 @@ app.use(
     })
 );
 
+// Netlify frontend uchun CORS
+const allowedOrigins = [
+    "https://ixcapital.netlify.app"
+];
+
+app.use(cors({
+    origin: function (origin, callback) {
+        // Origin bo'lmagan server-to-server so'rovlariga ham ruxsat
+        if (!origin || allowedOrigins.includes(origin)) {
+            return callback(null, true);
+        }
+
+        return callback(new Error("CORS: Origin ruxsat etilmagan"));
+    },
+    methods: ["GET", "POST", "PUT", "DELETE", "OPTIONS"],
+    allowedHeaders: [
+        "Content-Type",
+        "Authorization",
+        "x-mt5-token"
+    ],
+    maxAge: 86400
+}));
+
 app.use(express.json({ limit: "2mb" }));
 
+// API so'rovlarini cheklash
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    limit: 1000000,
+    limit: 5000,
     standardHeaders: "draft-8",
     legacyHeaders: false,
-  message: {
-    success: false,
-    message: "Server band. Iltimos, qayta urinib ko‘ring."
-}
+    message: {
+        success: false,
+        message: "Server band. Iltimos, qayta urinib ko'ring."
+    }
 });
 
 app.use(
@@ -265,7 +291,7 @@ console.log("PORT VALUE:", process.env.PORT);
 console.log("NODE PROCESS:", process.pid);
 const PORT = process.env.PORT || 5000;
 
-app.listen(PORT, () => {
+app.listen(PORT, "127.0.0.1", () => {
     console.log("================================");
     console.log("         IX CAPITAL");
     console.log("       TRADING API");
