@@ -1,4 +1,9 @@
 
+/* =========================================
+   IX CAPITAL - PREMIUM TRADING TERMINAL
+   FULL STYLESHEET
+========================================= */
+
 * {
     margin: 0;
     padding: 0;
@@ -6,101 +11,154 @@
 }
 
 :root {
-    --bg: #f4f6fa;
-    --sidebar: #111827;
-    --sidebar-text: #aeb8c8;
-    --primary: #3867f5;
-    --text: #1e293b;
-    --muted: #8490a3;
-    --white: #ffffff;
-    --border: #e8edf4;
+    --bg: #090b0e;
+    --sidebar: #0d1015;
+    --panel: #11161d;
+    --panel2: #151b23;
+    --gold: #d6a84f;
+    --gold-light: #f0cc7b;
+    --text: #f2f2f2;
+    --muted: #89919e;
+    --border: #252c35;
+    --green: #20bd83;
+    --red: #ef6262;
+}
+
+html {
+    scroll-behavior: smooth;
 }
 
 body {
     font-family: Arial, sans-serif;
     background: var(--bg);
     color: var(--text);
-}
-
-.app {
-    display: flex;
     min-height: 100vh;
 }
 
-.sidebar {
-    width: 250px;
-    background: var(--sidebar);
-    color: white;
-    padding: 25px 16px;
-    flex-shrink: 0;
-}
+/* =========================================
+   MAIN LAYOUT
+========================================= */
 
-.logo {
-    font-size: 21px;
-    font-weight: bold;
-    padding: 5px 12px 35px;
-    letter-spacing: 1px;
-}
-
-.logo span {
-    color: #6388ff;
-}
-
-.menu-label {
-    color: #68758b;
-    font-size: 11px;
-    margin: 15px 12px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-}
-
-.nav-link {
-    display: flex;
-    align-items: center;
-    gap: 13px;
-    padding: 13px 14px;
-    margin-bottom: 5px;
-    border-radius: 8px;
-    color: var(--sidebar-text);
-    text-decoration: none;
-    cursor: pointer;
-    font-size: 14px;
-    transition: .2s;
-}
-
-.nav-link:hover,
-.nav-link.active {
-    background: #26334d;
-    color: white;
-}
-
-.nav-link.active {
-    border-left: 3px solid #6388ff;
+.app {
+    display: block;
+    min-height: 100vh;
 }
 
 .main {
-    flex: 1;
+    width: 100%;
     min-width: 0;
+    margin-left: 0;
+    padding-bottom: 100px;
 }
+
+/* =========================================
+   BOTTOM NAVIGATION
+========================================= */
+
+.sidebar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    top: auto;
+    width: 100%;
+    height: 78px;
+    padding: 8px 12px;
+    background: #090b0e;
+    border-top: 1px solid #292929;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 5px;
+    z-index: 9999;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: none;
+}
+
+.sidebar::-webkit-scrollbar {
+    display: none;
+}
+
+.sidebar .logo,
+.sidebar .menu-label {
+    display: none !important;
+}
+
+.sidebar .nav-link {
+    flex: 1 0 65px;
+    min-width: 58px;
+    height: 60px;
+    padding: 6px 3px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    border-radius: 9px;
+    border: none;
+    border-left: none;
+    background: transparent;
+    color: #92969e;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all .2s ease;
+}
+
+.sidebar .nav-icon {
+    display: block !important;
+    font-size: 22px;
+    line-height: 24px;
+}
+
+.sidebar .nav-text {
+    display: block !important;
+    font-size: 10px;
+    line-height: 12px;
+    font-weight: 500;
+}
+
+.sidebar .nav-link.active {
+    color: var(--gold-light);
+    background: #1b1914;
+    border: none;
+    border-bottom: 2px solid var(--gold);
+}
+
+.sidebar .nav-link:hover {
+    color: var(--gold-light);
+    background: #181a1e;
+}
+
+/* =========================================
+   TOP HEADER
+========================================= */
 
 .topbar {
     height: 75px;
-    background: white;
+    background: #0d1117;
     border-bottom: 1px solid var(--border);
     display: flex;
     align-items: center;
     justify-content: space-between;
     padding: 0 30px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
 }
 
 .topbar h2 {
     font-size: 19px;
+    font-weight: 600;
 }
 
 .admin {
     display: flex;
     align-items: center;
     gap: 12px;
+    color: #c7ccd4;
     font-size: 13px;
 }
 
@@ -108,24 +166,30 @@ body {
     width: 38px;
     height: 38px;
     border-radius: 50%;
-    background: #e5ecff;
-    color: var(--primary);
+    background: #332a19;
+    color: var(--gold-light);
     display: grid;
     place-items: center;
     font-weight: bold;
+    border: 1px solid #69532b;
 }
+
+/* =========================================
+   CONTENT
+========================================= */
 
 .content {
     padding: 30px;
 }
 
 .welcome {
-    margin-bottom: 25px;
+    margin-bottom: 28px;
 }
 
 .welcome h1 {
-    font-size: 25px;
-    margin-bottom: 8px;
+    font-size: 27px;
+    margin-bottom: 9px;
+    color: var(--gold-light);
 }
 
 .welcome p {
@@ -133,18 +197,22 @@ body {
     font-size: 14px;
 }
 
+/* =========================================
+   STATS
+========================================= */
+
 .stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    gap: 18px;
     margin-bottom: 25px;
 }
 
 .stat-card,
 .panel {
-    background: white;
+    background: var(--panel);
     padding: 22px;
-    border-radius: 12px;
+    border-radius: 10px;
     border: 1px solid var(--border);
 }
 
@@ -154,9 +222,14 @@ body {
 }
 
 .stat-card h2 {
-    font-size: 29px;
+    font-size: 28px;
     margin-top: 15px;
+    color: var(--gold-light);
 }
+
+/* =========================================
+   PANELS
+========================================= */
 
 .panel {
     margin-bottom: 20px;
@@ -171,16 +244,20 @@ body {
 }
 
 .panel-header h3 {
-    font-size: 17px;
+    font-size: 16px;
 }
 
 .status {
-    color: #15965b;
-    background: #e7f8ef;
-    padding: 6px 10px;
+    color: var(--green);
+    background: #102c23;
+    padding: 7px 11px;
     border-radius: 20px;
-    font-size: 12px;
+    font-size: 11px;
 }
+
+/* =========================================
+   PAGES
+========================================= */
 
 .page {
     display: none;
@@ -189,6 +266,10 @@ body {
 .page.active {
     display: block;
 }
+
+/* =========================================
+   FORMS
+========================================= */
 
 .form-grid {
     display: grid;
@@ -199,6 +280,8 @@ body {
 input,
 textarea {
     width: 100%;
+    background: #0b1016;
+    color: white;
     border: 1px solid var(--border);
     border-radius: 7px;
     padding: 12px;
@@ -208,21 +291,34 @@ textarea {
 
 input:focus,
 textarea:focus {
-    border-color: var(--primary);
+    border-color: var(--gold);
+}
+
+label {
+    display: block;
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 8px;
 }
 
 button {
     border: 0;
-    background: var(--primary);
-    color: white;
+    background: var(--gold);
+    color: #17130b;
+    font-weight: bold;
     padding: 12px 18px;
     border-radius: 7px;
     cursor: pointer;
+    transition: .2s;
 }
 
 button:hover {
-    opacity: .9;
+    opacity: .88;
 }
+
+/* =========================================
+   TABLES
+========================================= */
 
 table {
     width: 100%;
@@ -241,28 +337,68 @@ th {
     color: var(--muted);
 }
 
+.table-scroll {
+    width: 100%;
+    overflow-x: auto;
+}
+
 .danger {
-    background: #feecec;
-    color: #d43c3c;
+    background: #391d20;
+    color: #ff8585;
     padding: 7px 10px;
 }
 
 .secondary {
-    background: #edf1ff;
-    color: var(--primary);
+    background: #30291d;
+    color: var(--gold-light);
     padding: 7px 10px;
     margin-right: 5px;
 }
+
+/* =========================================
+   TEXT
+========================================= */
 
 .placeholder {
     color: var(--muted);
     line-height: 1.8;
 }
 
+/* =========================================
+   TRADING CHART
+========================================= */
+
+#tradingChart {
+    width: 100%;
+    height: 450px;
+    min-width: 0;
+    background: #090b0e;
+    border: 1px solid #292929;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* =========================================
+   OPEN POSITIONS
+========================================= */
+
+.open-trades-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.trade-empty {
+    color: var(--muted);
+    padding: 20px;
+    text-align: center;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
 @media (max-width: 850px) {
-    .sidebar {
-        width: 190px;
-    }
 
     .stats {
         grid-template-columns: 1fr;
@@ -271,31 +407,42 @@ th {
     .form-grid {
         grid-template-columns: 1fr;
     }
+
+    .content {
+        padding: 20px;
+    }
 }
 
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
 @media (max-width: 600px) {
+
     .sidebar {
-        width: 65px;
-        padding: 20px 7px;
+        height: 76px;
+        padding: 7px 5px;
+        justify-content: flex-start;
+        gap: 2px;
     }
 
-    .logo {
-        font-size: 0;
-        padding: 5px;
+    .sidebar .nav-link {
+        flex: 0 0 65px;
+        min-width: 65px;
+        height: 59px;
+        padding: 5px 2px;
     }
 
-    .logo span {
-        font-size: 19px;
+    .sidebar .nav-icon {
+        font-size: 20px;
     }
 
-    .menu-label,
-    .nav-link span {
-        display: none;
+    .sidebar .nav-text {
+        font-size: 9px;
     }
 
-    .nav-link {
-        justify-content: center;
-        padding: 14px 5px;
+    .main {
+        padding-bottom: 90px;
     }
 
     .content {
@@ -303,14 +450,568 @@ th {
     }
 
     .topbar {
+        height: 65px;
         padding: 0 15px;
+    }
+
+    .topbar h2 {
+        font-size: 16px;
+    }
+
+    .admin {
+        gap: 7px;
+        font-size: 11px;
+    }
+
+    .avatar {
+        width: 33px;
+        height: 33px;
+    }
+
+    .welcome h1 {
+        font-size: 23px;
+    }
+
+    .stat-card,
+    .panel {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 23px;
+    }
+
+    #tradingChart {
+        height: 350px;
     }
 
     table {
         min-width: 550px;
     }
+}
 
-    .table-scroll {
-        overflow-x: auto;
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+
+    .sidebar .nav-link {
+        flex-basis: 60px;
+        min-width: 60px;
+    }
+
+    .sidebar .nav-text {
+        font-size: 8px;
+    }
+
+    .topbar h2 {
+        font-size: 14px;
     }
 }
+/* IX CAPITAL - BOTTOM MENU FULL WIDTH */
+
+.sidebar {
+    display: flex !important;
+    justify-content: space-around !important;
+    align-items: center !important;
+    width: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    gap: 0 !important;
+    padding: 8px 5px !important;
+}
+
+.sidebar .nav-link {
+    flex: 1 !important;
+    min-width: 0 !important;
+    width: 25% !important;
+    justify-content: center !important;
+    align-items: center !important;
+    text-align: center !important;
+}
+/* IX CAPITAL MARKET TABLE */
+
+/* =========================================
+   IX CAPITAL — RESPONSIVE MARKET TERMINAL
+   ========================================= */
+
+.market-panel {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.market-table-wrapper {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: auto;
+    overflow-y: hidden;
+    box-sizing: border-box;
+    -webkit-overflow-scrolling: touch;
+}
+
+.market-table {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    table-layout: fixed;
+    border-collapse: collapse;
+    box-sizing: border-box;
+}
+
+.market-table th,
+.market-table td {
+    padding: 10px 6px;
+    font-size: 13px;
+    text-align: center;
+    border-bottom: 1px solid #252b33;
+    box-sizing: border-box;
+    overflow-wrap: anywhere;
+}
+
+.market-table th:first-child,
+.market-table td:first-child {
+    width: 25%;
+    text-align: left;
+}
+
+.market-table th:nth-child(2),
+.market-table td:nth-child(2) {
+    width: 22%;
+}
+
+.market-table th:nth-child(3),
+.market-table td:nth-child(3) {
+    width: 22%;
+}
+
+.market-table th:nth-child(4),
+.market-table td:nth-child(4) {
+    width: 31%;
+    text-align: center;
+}
+
+.market-table th {
+    color: #d6a84f;
+    background: #151a21;
+}
+
+.market-table td {
+    color: #ffffff;
+}
+
+.market-table tbody tr:hover {
+    background: #171d25;
+}
+
+/* BUY / SELL */
+
+.market-buy,
+.market-sell {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    position: static;
+    left: auto;
+    transform: none;
+    z-index: 2;
+    max-width: 100%;
+    min-width: 0;
+    box-sizing: border-box;
+    padding: 7px 9px;
+    margin: 2px;
+    border: none;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.market-buy {
+    background: #16a36a;
+    color: #fff;
+}
+
+.market-sell {
+    background: #e04f5f;
+    color: #fff;
+}
+
+.market-buy:hover {
+    background: #128554;
+}
+
+.market-sell:hover {
+    background: #c93b4c;
+}
+
+/* TABLET */
+
+@media (max-width: 768px) {
+    .market-panel {
+        padding: 10px;
+    }
+
+    .market-table th,
+    .market-table td {
+        padding: 8px 4px;
+        font-size: 12px;
+    }
+
+    .market-buy,
+    .market-sell {
+        padding: 6px 7px;
+        font-size: 11px;
+        margin: 1px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 480px) {
+    .market-table th,
+    .market-table td {
+        padding: 7px 3px;
+        font-size: 15px;
+    }
+
+    .market-buy,
+    .market-sell {
+        padding: 5px 4px;
+        font-size: 15px;
+        margin: 1px;
+    }
+}
+
+/* IX CAPITAL - PREMIUM SVG MENU ICONS */
+.sidebar .nav-icon {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 26px;
+    color: #A1A1AA;
+}
+
+.sidebar .nav-icon svg {
+    display: block !important;
+    width: 22px !important;
+    height: 22px !important;
+    min-width: 22px;
+    fill: none !important;
+    stroke: currentColor !important;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.sidebar .nav-link.active .nav-icon {
+    color: #D6A84F !important;
+}
+
+.sidebar .nav-link:hover .nav-icon {
+    color: #F0CC7B !important;
+}
+
+
+/* ==========================================
+   IX CAPITAL — SIGNATURE ACCOUNT TERMINAL
+========================================== */
+
+#accounts .account-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 30px;
+    border-radius: 18px;
+    background:
+        radial-gradient(ellipse at 85% 15%, rgba(214,168,79,.075), transparent 36%),
+        linear-gradient(135deg, #11161d 0%, #0b0e13 65%, #10151b 100%);
+    border: 1px solid #303741;
+    box-shadow: 0 20px 55px rgba(0,0,0,.25);
+}
+
+#accounts .account-panel::before {
+    content: "IX";
+    position: absolute;
+    right: 22px;
+    top: 65px;
+    font-size: clamp(130px, 20vw, 230px);
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -18px;
+    color: rgba(255,255,255,.018);
+    pointer-events: none;
+}
+
+#accounts .account-heading {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 22px;
+    border-bottom: 1px solid #252c35;
+    margin-bottom: 22px;
+}
+
+#accounts .account-eyebrow {
+    color: #b18b49;
+    font-size: 9px;
+    letter-spacing: 2.8px;
+    font-weight: 800;
+}
+
+#accounts .account-heading h3 {
+    color: #f0f2f5;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -.5px;
+    margin-top: 8px;
+}
+
+#accounts .account-demo-badge {
+    color: #e90303;
+
+    border: 1px solid rgba(253, 170, 4, 0.24);
+    border-radius: 5px;
+    padding: 8px 11px;
+    font-size: 9px;
+    letter-spacing: 1.5px;
+}
+
+#accounts .account-live-dot {
+    background: #d6a84f;
+    box-shadow: 0 0 8px rgba(214,168,79,.6);
+}
+
+#accounts .account-overview {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(230px, .8fr);
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+#accounts .account-balance-card {
+    position: relative;
+    min-height: 235px;
+    padding: 27px 29px;
+    overflow: hidden;
+    justify-content: space-between;
+    border-radius: 12px;
+    border: 1px solid #343b44;
+    border-left: 3px solid #c49a4a;
+    background:
+        linear-gradient(115deg, rgba(255,255,255,.035), transparent 55%),
+        #10151b;
+}
+
+#accounts .account-balance-card::after {
+    content: "";
+    position: absolute;
+    right: -65px;
+    bottom: -125px;
+    width: 270px;
+    height: 270px;
+    border: 1px solid rgba(214,168,79,.13);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 24px rgba(214,168,79,.025),
+        0 0 0 50px rgba(214,168,79,.018);
+    pointer-events: none;
+}
+
+#accounts .account-card-top > span:first-child {
+    color: #89929e;
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+#accounts .account-currency {
+    padding: 5px 9px;
+    border: 1px solid #353d47;
+    border-radius: 4px;
+    color: #c7a15c;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+#accounts .account-balance-card h2 {
+    position: relative;
+    z-index: 1;
+    color: #f1f3f5;
+    font-size: clamp(34px, 4.5vw, 49px);
+    letter-spacing: -1.8px;
+    font-weight: 650;
+    margin: 24px 0;
+    text-shadow: 0 3px 20px rgba(0,0,0,.3);
+}
+
+#accounts .account-card-footer {
+    position: relative;
+    z-index: 1;
+    padding-top: 15px;
+    border-top: 1px solid #29313a;
+    color: #818b97;
+    font-size: 10px;
+    letter-spacing: .3px;
+}
+
+#accounts .account-shield {
+    color: #d6a84f;
+    font-size: 12px;
+    letter-spacing: 2px;
+}
+
+#accounts .account-side-stats {
+    display: grid;
+    grid-template-rows: 1fr 1fr;
+    gap: 14px;
+}
+
+#accounts .account-detail-card {
+    position: relative;
+    padding: 20px;
+    min-width: 0;
+    border-radius: 10px;
+    background: linear-gradient(145deg, #171d25, #11161d);
+    border: 1px solid #2c3540;
+    transition: border-color .2s ease, transform .2s ease;
+}
+
+#accounts .account-detail-card:hover {
+    border-color: rgba(214,168,79,.5);
+    transform: translateY(-2px);
+}
+
+#accounts .account-detail-label {
+    color: #89939f;
+    font-size: 9px;
+    letter-spacing: 1.7px;
+}
+
+#accounts .account-detail-icon {
+    width: 25px;
+    height: 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(214,168,79,.25);
+    border-radius: 6px;
+    color: #d6a84f;
+    font-size: 15px;
+}
+
+#accounts .account-detail-card h2 {
+    color: #e9edf2;
+    font-size: 26px;
+    font-weight: 600;
+    letter-spacing: -.6px;
+    margin: 15px 0 6px;
+}
+
+#accounts .account-detail-note {
+    color: #727d89;
+    font-size: 10px;
+}
+
+#accounts #accountsList {
+    position: relative;
+    z-index: 1;
+    border-top: 1px solid #252c35;
+    padding-top: 20px;
+}
+
+@media (max-width: 700px) {
+    #accounts .account-panel {
+        padding: 17px;
+    }
+
+    #accounts .account-overview {
+        grid-template-columns: 1fr;
+    }
+
+    #accounts .account-balance-card {
+        min-height: 190px;
+        padding: 21px;
+    }
+
+    #accounts .account-side-stats {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto;
+        gap: 10px;
+    }
+
+    #accounts .account-detail-card {
+        padding: 15px 12px;
+    }
+
+    #accounts .account-detail-card h2 {
+        font-size: 21px;
+    }
+
+    #accounts .account-heading h3 {
+        font-size: 17px;
+    }
+}
+
+@media (max-width: 380px) {
+    #accounts .account-side-stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+.account-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
+.account-header h2{margin:0;color:#fff}
+.account-header p{color:#888;margin:6px 0}
+.account-status{font-size:11px;color:#d6a84f;border:1px solid #80652e;padding:7px 12px;border-radius:6px}
+.account-balance,.fund-history{background:#17191d;border:1px solid #292c32;border-radius:12px;padding:24px;margin-bottom:20px}
+.account-balance>span{color:#999;font-size:13px}
+.account-balance h1{font-size:36px;color:#fff;margin:12px 0 22px}
+.account-actions{display:flex;gap:10px}
+.account-actions button,.fund-submit{background:#d6a84f;color:#111;border:0;padding:12px 22px;border-radius:7px;font-weight:700;cursor:pointer}
+.account-actions button:last-child{background:#292c32;color:#fff}
+.fund-history h3{color:#fff;margin-top:0}
+.history-row{display:grid;grid-template-columns:1fr 1fr 1.5fr 1fr;gap:12px;padding:14px 8px;border-bottom:1px solid #292c32;color:#ddd;font-size:13px}
+.history-head{color:#888;font-size:11px}
+.fund-modal{display:none;position:fixed;inset:0;background:#000b;z-index:9999;align-items:center;justify-content:center;padding:16px}
+.fund-modal.show{display:flex}
+.fund-modal-content{position:relative;background:#1b1e23;border:1px solid #343840;border-radius:12px;padding:25px;width:100%;max-width:380px}
+.fund-modal-content h3{color:#fff;margin-top:0}
+.fund-modal-content label{display:block;color:#aaa;margin:18px 0 8px}
+.fund-modal-content input{width:100%;box-sizing:border-box;background:#101216;border:1px solid #343840;color:#fff;padding:13px;border-radius:7px}
+.fund-modal-content #fundError{color:#ea3943;font-size:12px}
+.fund-submit{width:100%;margin-top:10px}
+.modal-close{position:absolute;right:15px;top:10px;background:none;border:0;color:#aaa;font-size:25px;cursor:pointer}
+@media(max-width:600px){.account-balance h1{font-size:28px}.history-row{grid-template-columns:1fr 1fr;font-size:12px}.history-head{display:none}}
+
+.payment-method{width:100%;display:flex;justify-content:space-between;align-items:center;background:#252a32;color:#fff;border:1px solid #383e48;padding:16px;margin:10px 0;border-radius:9px;cursor:pointer;text-align:left}
+.payment-method span{color:#aaa;font-size:12px}
+.wallet-address{display:flex;gap:8px;align-items:center;background:#101216;padding:10px;border-radius:8px;overflow-wrap:anywhere}
+.wallet-address code{color:#d6a84f;font-size:11px;flex:1;overflow-wrap:anywhere}
+.wallet-address button{background:#d6a84f;border:0;padding:8px;border-radius:5px;cursor:pointer}
+.fund-modal-content h4{color:#d6a84f}
+.fund-modal-content [hidden]{display:none!important}
+
+.card-networks{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}
+.network-card{min-height:105px;background:#20242b;border:1px solid #343a44;border-radius:11px;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;cursor:pointer}
+.network-card.active{border:1px solid #d6a84f;background:#29271f}
+.network-card small{color:#9299a5;font-size:11px}
+.visa-logo{font-size:25px;font-weight:900;font-style:italic;color:#fff}
+.mastercard-logo{display:flex;position:relative;width:53px;height:32px;align-items:center;justify-content:center}
+.mastercard-logo i,.mastercard-logo b{width:29px;height:29px;border-radius:50%;position:absolute}
+.mastercard-logo i{background:#eb3434;left:4px}
+.mastercard-logo b{background:#f5a623;right:4px;mix-blend-mode:screen}
+.humo-logo{font-size:23px;font-weight:900;color:#39b8c9}
+.uzcard-logo{font-size:20px;font-weight:900;color:#e4b34e}
+.card-amount-box{margin:20px 0}
+.card-amount-box label{display:block;color:#aaa;margin-bottom:8px}
+.card-amount-box input{width:100%;box-sizing:border-box;background:#101216;border:1px solid #343840;color:#fff;padding:14px;border-radius:8px}
+.selected-network{color:#d6a84f;font-size:13px;margin-bottom:14px}
+.payment-security{text-align:center;color:#888;font-size:11px;margin-top:16px}
