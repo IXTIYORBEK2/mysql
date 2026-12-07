@@ -14,7 +14,7 @@ let currentXauBid = null;
 let currentXauAsk = null;
 let selectedInstrument = "XAUUSD";
 let selectedTradeSide = null;
-const API_BASE_URL = "https://accurately-aurora-advised-shaft.trycloudflare.com";
+const API_BASE_URL = "https://influences-documentary-magnitude-jews.trycloudflare.com";
 const API_URL = `${API_BASE_URL}/api/notes`;
 const TOKEN_KEY = "ixcapital_token";
 
